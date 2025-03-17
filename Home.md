@@ -43,3 +43,132 @@ Apesar de seguirmos a estrutura do **Gerenciamento de Cursos**, algumas **modifi
 
 ---
 
+## foto do projeto 
+
+---
+
+
+
+## 🔍 Como ler o diagrama?
+A melhor forma de interpretar este modelo é **seguindo o fluxo das conexões**. Vamos **iniciar a leitura** pelo **Paciente**, que é o ator principal do sistema, e seguir pelas outras classes.
+
+
+
+## 📌 **1. Classe Paciente**
+📍 **Primeiro ponto de leitura** → O **Paciente** é quem agenda as consultas no sistema.
+
+- Atributos:
+  - `nome: string` → Nome do paciente.
+  - `cpf: string` → Identificador único do paciente.
+
+➡ **Relacionamento**: O **Paciente** se conecta com a classe **Consulta** através da relação `"agenda"`.
+
+- **Cardinalidade**: `Paciente "1" -- "0..*" Consulta`
+  - **1 Paciente pode agendar várias Consultas** (`0..*`).
+  - **Cada Consulta pertence a um único Paciente** (`1`).
+  - **Motivo:** Um paciente pode precisar de mais de uma consulta ao longo do tempo.
+
+
+## 📌 **2. Classe Consulta**
+📍 **Segunda etapa** → A **Consulta** é a entidade principal que conecta várias partes do sistema.
+
+- Atributos:
+  - `id: int` → Identificador único da consulta.
+  - `data: date` → Data da consulta.
+  - `horario: time` → Horário exato da consulta.
+  - `forma_pagamento: string` → Como a consulta será paga.
+
+➡ **Relacionamento com Médico**: `"atende"`
+- **Cardinalidade**: `Medico "1" -- "0..*" Consulta`
+  - **1 Médico pode atender várias Consultas** (`0..*`).
+  - **Cada Consulta está vinculada a um único Médico** (`1`).
+  - **Motivo:** Um médico pode atender vários pacientes, mas cada consulta é única para um médico específico.
+
+➡ **Relacionamento com Horário**: `"ocorre em"`
+- **Cardinalidade**: `Consulta "1" -- "1" Horario`
+  - **Cada Consulta tem um único Horário** (`1`).
+  - **Cada Horário é exclusivo para uma Consulta específica** (`1`).
+  - **Motivo:** Não podem existir duas consultas no mesmo horário.
+
+➡ **Relacionamento com Pagamento**: `"tem"`
+- **Cardinalidade**: `Consulta "1" -- "1" Pagamento`
+  - **Cada Consulta possui exatamente 1 Pagamento** (`1`).
+  - **Cada Pagamento está atrelado a apenas 1 Consulta** (`1`).
+  - **Motivo:** Cada consulta exige um pagamento individual.
+
+
+
+## 📌 **3. Classe Médico**
+📍 **Terceira etapa** → O **Médico** é quem realiza as consultas.
+
+- Atributos:
+  - `nome: string` → Nome do médico.
+  - `crm: string` → Número de registro do médico.
+
+➡ **Relacionamento com Agenda**: `"possui"`
+- **Cardinalidade**: `Medico "1" o-- "1" Agenda`
+  - **Cada Médico possui exatamente 1 Agenda** (`1`).
+  - **A Agenda pertence a um único Médico** (`1`).
+  - **Motivo:** A agenda médica é exclusiva para cada profissional.
+
+---
+
+## 📌 **4. Classe Recepcionista**
+📍 **Quarta etapa** → O **Recepcionista** gerencia os horários dos médicos.
+
+- Atributos:
+  - `id: int` → Identificador único do recepcionista.
+  - `nome: string` → Nome do recepcionista.
+
+➡ **Relacionamento com Horário**: `"gerencia"`
+- **Cardinalidade**: `Recepcionista "1" -- "0..*" Horario`
+  - **1 Recepcionista pode gerenciar vários Horários** (`0..*`).
+  - **Cada Horário está vinculado a um único Recepcionista** (`1`).
+  - **Motivo:** A recepção pode controlar múltiplos horários médicos.
+
+
+
+## 📌 **5. Classe Horário**
+📍 **Quinta etapa** → O **Horário** representa os horários disponíveis para consultas.
+
+- Atributos:
+  - `id: int` → Identificador único do horário.
+  - `data: date` → Data disponível.
+  - `hora_inicio: time` → Horário de início.
+  - `hora_fim: time` → Horário de término.
+
+➡ **Relacionamento com Agenda**: `"contém"`
+- **Cardinalidade**: `Agenda "1" -- "0..*" Horario`
+  - **1 Agenda pode conter vários Horários** (`0..*`).
+  - **Cada Horário pertence a uma única Agenda** (`1`).
+  - **Motivo:** A agenda deve gerenciar múltiplos horários de um médico.
+
+
+
+## 📌 **6. Classe Pagamento**
+📍 **Última etapa** → O **Pagamento** representa a transação financeira da consulta.
+
+- Atributos:
+  - `id: int` → Identificador único do pagamento.
+  - `valor: float` → Valor pago pela consulta.
+  - `forma_pagamento: string` → Método de pagamento (cartão, boleto, etc.).
+
+➡ **Relacionamento com Consulta**: `"tem"`
+- **Cardinalidade**: `Consulta "1" -- "1" Pagamento`
+  - **Cada Consulta está associada a um único Pagamento** (`1`).
+  - **Cada Pagamento pertence a apenas uma Consulta** (`1`).
+  - **Motivo:** Cada atendimento gera um pagamento único.
+
+
+
+## 🎯 **Conclusão**
+O diagrama de domínio do **AgendeJá** foi projetado para cobrir todas as interações necessárias no fluxo de agendamento de consultas.  
+Aqui está um resumo das principais decisões:
+
+- **Paciente agenda múltiplas consultas**.
+- **Cada consulta tem um médico, um horário e um pagamento**.
+- **O recepcionista gerencia os horários**.
+- **Cada médico possui uma agenda própria**.
+- **Cada consulta só pode ocorrer em um horário específico**.
+
+Dessa forma, garantimos **clareza, organização e escalabilidade** para o sistema.
