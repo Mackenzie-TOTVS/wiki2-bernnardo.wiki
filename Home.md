@@ -45,6 +45,9 @@ Apesar de seguirmos a estrutura do **Gerenciamento de Cursos**, algumas **modifi
 
 ## foto do projeto 
 
+![Captura de Tela 2025-03-17 às 12 20 39](https://github.com/user-attachments/assets/12feebce-52dc-4d2c-b2c3-eb0d5b3a62ec)
+
+
 ---
 
 
