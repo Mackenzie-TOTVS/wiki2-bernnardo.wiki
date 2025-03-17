@@ -161,6 +161,27 @@ A melhor forma de interpretar este modelo é **seguindo o fluxo das conexões**.
   - **Cada Pagamento pertence a apenas uma Consulta** (`1`).
   - **Motivo:** Cada atendimento gera um pagamento único.
 
+---
+
+## Telas do agendajá !
+
+nessa primeira tela , conta com a tela de inicio do projeto , aonde o usuário pode fazer login e entrar para acessar as agenda dos medicos 
+
+<img width="903" alt="Captura de Tela 2025-03-17 às 19 56 23" src="https://github.com/user-attachments/assets/7647d755-86e7-4eed-9cf3-2261e7f8fc1e" />
+
+nessa segunda tela conta com a tela de pesquisa dos médicos  
+<img width="856" alt="Captura de Tela 2025-03-17 às 20 09 33" src="https://github.com/user-attachments/assets/fc053cd9-cc94-4ff4-91b8-ea95b97b6ff0" />
+
+ultima tela conta com as disponibilidades dos medicos e suas respectivas agendas 
+<img width="823" alt="Captura de Tela 2025-03-17 às 20 15 09" src="https://github.com/user-attachments/assets/4ad77e7f-aa54-4e13-a229-e87149630937" />
+
+
+
+
+
+
+
+---
 
 
 ## 🎯 **Conclusão**
