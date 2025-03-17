@@ -39,7 +39,6 @@ Apesar de seguirmos a estrutura do **Gerenciamento de Cursos**, algumas **modifi
 | **Controle de horários**      | **Agenda e Horários** | Mantivemos o conceito, mas vinculamos ao médico e recepcionista. |
 | ❌ Não existe no padrão      | **Pagamento**        | Adicionamos para gerenciar transações financeiras. |
 | ❌ Não existe no padrão      | **Recepcionista**    | Adicionamos para gerenciar a agenda dos médicos. |
-| ❌ Não existe no padrão      | **Notificações**     | Adicionamos para avisar os pacientes sobre consultas. |
 
 ---
 
